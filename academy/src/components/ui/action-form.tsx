@@ -79,3 +79,16 @@ function SelectInner({ name, placeholder, options }: { name: string; placeholder
     </select>
   );
 }
+
+export function FileField({ name, label, accept }: { name: string; label: string; accept: string }) {
+  return (
+    <Field name={name} label={label}>
+      <FileInner name={name} accept={accept} />
+    </Field>
+  );
+}
+
+function FileInner({ name, accept }: { name: string; accept: string }) {
+  const id = `${useContext(FormIdContext)}-${name}`;
+  return <input id={id} name={name} type="file" accept={accept} required className="field file:mr-4 file:border-0 file:bg-navy file:px-3 file:py-1.5 file:text-xs file:font-bold file:uppercase file:text-white" />;
+}
