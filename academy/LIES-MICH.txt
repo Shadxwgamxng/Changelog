@@ -1,0 +1,19 @@
+SV Struppen Academy - lokal testen
+
+1. ZIP entpacken (z. B. nach C:\Academy). Nicht im ZIP-Fenster starten, sondern erst entpacken!
+2. Voraussetzung: Node.js (LTS) von https://nodejs.org
+3. Doppelklick auf  start.bat
+   - Erster Start: installiert Pakete und baut die App (ca. 3-5 Minuten, Internet noetig).
+   - Danach startet die Academy in wenigen Sekunden und oeffnet http://localhost:3000
+4. Admin-Login: admin  /  Academy-Lokal-2026!
+5. Ausprobieren:
+   - Startseite ansehen, dann "Einloggen / Registrieren" -> als Spieler registrieren (z. B. D-Jugend)
+   - Als Admin einloggen (zweiter Browser oder Privatfenster) -> oben "Spieler" -> Spieler freigeben
+     (Die Seite "Spieler" ist noch nicht in der Navigation verlinkt: direkt http://localhost:3000/trainer/spieler aufrufen.)
+   - Als Spieler: Challenge oeffnen, Foto hochladen -> als Admin unter "Postfach" bestaetigen -> XP, Level, Rangliste
+6. Beenden: Strg+C im schwarzen Fenster (oder Fenster schliessen).
+
+Daten (Datenbank, Nachweise) liegen im Ordner "data". Zuruecksetzen: Academy beenden, Ordner "data" loeschen, neu starten.
+Hinweis: Nur zum lokalen Testen (enthaelt Beispiel-Challenges und ein bekanntes Admin-Passwort).
+Bekannt: Videos ueber 10 MB lassen sich noch nicht hochladen (Fotos und kleine Videos gehen).
+Im selben WLAN: am PC ipconfig -> IPv4-Adresse, am Handy http://<IPv4>:3000 oeffnen.
