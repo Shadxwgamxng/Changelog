@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SPIELER
+  TRAINER
+  ADMIN
+}
+
+enum Youth {
+  G
+  F
+  E
+  D
+  C
+  B
+  A
+}
+
+enum SubmissionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(SPIELER)
+  playerName   String
+  youth        Youth?
+  approvedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  sessions      Session[]
+  resetTokens   PasswordResetToken[]
+  submissions   Submission[]  @relation("SubmissionOwner")
+  reviewed      Submission[]  @relation("SubmissionReviewer")
+  trainerYouths TrainerYouth[]
+  badges        BadgeAward[]
+  xpEvents      XpEvent[]
+  challenges    Challenge[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model RateLimit {
+  key          String   @id
+  count        Int      @default(0)
+  windowStart  DateTime @default(now())
+  blockedUntil DateTime?
+}
+
+model TrainerYouth {
+  userId String
+  youth  Youth
+  user   User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, youth])
+}
+
+model Challenge {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @default("")
+  youth       Youth
+  xp          Int
+  difficulty  Int
+  category    String
+  active      Boolean  @default(true)
+  createdById String?
+  createdBy   User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+
+  submissions Submission[]
+
+  @@index([youth, active])
+}
+
+model Submission {
+  id           String           @id @default(cuid())
+  challengeId  String
+  challenge    Challenge        @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User             @relation("SubmissionOwner", fields: [userId], references: [id], onDelete: Cascade)
+  fileUrl      String
+  fileType     String
+  status       SubmissionStatus @default(PENDING)
+  comment      String?
+  reviewedById String?
+  reviewedBy   User?            @relation("SubmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt   DateTime?
+  createdAt    DateTime         @default(now())
+
+  xpEvent XpEvent?
+
+  @@unique([challengeId, userId])
+  @@index([status])
+}
+
+model XpEvent {
+  id           String     @id @default(cuid())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  submissionId String     @unique
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  xp           Int
+  createdAt    DateTime   @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model BadgeAward {
+  userId    String
+  badgeKey  String
+  awardedAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, badgeKey])
+}
