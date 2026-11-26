@@ -48,7 +48,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
             {rows.map((r) => (
               <li key={r.userId} className={`flex items-center gap-4 px-4 py-3 ${r.userId === me.id ? "bg-amber-100" : ""}`}>
                 <span className="w-10 font-display text-2xl text-red">{r.rank}</span>
-                <span className="flex-1 font-bold">{r.displayName}</span>
+                <Link href={`/profil/${r.userId}`} className="flex-1 font-bold underline-offset-4 hover:underline">{r.displayName}</Link>
                 <span className="text-sm text-muted">{r.youth}-Jugend</span>
                 <span className="w-24 text-right font-display text-xl">{r.xp} XP</span>
               </li>
