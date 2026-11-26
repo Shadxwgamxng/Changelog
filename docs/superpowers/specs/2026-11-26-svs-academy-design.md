@@ -26,7 +26,7 @@ Neu (vom Auftraggeber gewählt):
 Nicht in Version 1: Eltern-Zugang, Import aus WordPress (Neustart, es gibt kaum Daten), Hosting-Einrichtung.
 
 ## Design
-Richtung C „Nachwuchszentrum": großes Foto (Vereinsfahne), Überschriften in Anton, Fließtext in Inter, Vereinsrot #c1121f und Navy #0b2545 auf warmem Hellgrau, eckige Kanten, Lauftext mit den Jugenden, Wappen aus dem bisherigen Auftritt. Vorlage: `svs-academy-designrichtungen.html`, Variante C. Responsive, Handy zuerst, weil die Zielgruppe überwiegend mobil ist.
+Richtung C „Nachwuchszentrum": großes Foto (Vereinsfahne), Überschriften in Anton, Fließtext in Inter, Vereinsrot #c1121f und Navy #0b2545 auf warmem Hellgrau, eckige Kanten, Lauftext mit den Jugenden, Wappen aus dem bisherigen Auftritt. Vorlage: `docs/superpowers/specs/svs-academy-designrichtungen.html`, Variante C. Responsive, Handy zuerst, weil die Zielgruppe überwiegend mobil ist.
 
 ## Anti-Ziele
 Keine Emoji-Überschriften wie heute, keine Fake-Daten im Betrieb, keine Kinderdaten öffentlich sichtbar.
