@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: #f2efe9; color: #0b1220; }
+  body { font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; font-weight: 400; }
+  :focus-visible { outline: 3px solid #0b2545; outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[.12em] transition disabled:opacity-50; }
+  .btn-red { @apply bg-red text-white hover:bg-red-dark; }
+  .btn-navy { @apply bg-navy text-white hover:bg-navy-deep; }
+  .btn-white { @apply bg-white text-red hover:bg-paper; }
+  .btn-ghost { @apply border-2 border-ink text-ink hover:bg-ink hover:text-white; }
+  .field { @apply w-full border-2 border-ink/15 bg-white px-4 py-3 text-[15px] outline-none focus:border-navy; }
+  .label { @apply mb-1.5 block text-[12px] font-bold uppercase tracking-[.14em] text-muted; }
+  .card { @apply border-2 border-ink bg-white p-6; }
+}
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker 30s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
