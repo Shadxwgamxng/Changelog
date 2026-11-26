@@ -1,12 +1,13 @@
 import "server-only";
 import { cache } from "react";
 import { cookies, headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Role, Youth } from "@prisma/client";
 import { db } from "./db";
 import { env, SESSION_COOKIE } from "./env";
 import { generateToken, hashToken } from "./tokens";
 import { ActionError } from "./action";
+import { can, type Action } from "./permissions";
 
 export interface SessionUser {
   id: string;
@@ -16,6 +17,7 @@ export interface SessionUser {
   playerName: string;
   youth: Youth | null;
   approved: boolean;
+  trainerYouths: Youth[];
 }
 
 export async function getClientIp(): Promise<string> {
@@ -53,7 +55,7 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
   if (!token) return null;
-  const session = await db.session.findUnique({ where: { tokenHash: hashToken(token) }, include: { user: true } });
+  const session = await db.session.findUnique({ where: { tokenHash: hashToken(token) }, include: { user: { include: { trainerYouths: true } } } });
   if (!session || session.expiresAt < new Date()) return null;
   const u = session.user;
   return {
@@ -65,6 +67,7 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
     youth: u.youth,
     // Trainer und Admins brauchen keine Freigabe.
     approved: u.role !== "SPIELER" || u.approvedAt !== null,
+    trainerYouths: u.trainerYouths.map((t) => t.youth),
   };
 });
 
@@ -90,5 +93,19 @@ export async function actionUser(): Promise<SessionUser> {
 export async function actionApproved(): Promise<SessionUser> {
   const user = await actionUser();
   if (!user.approved) throw new ActionError("Dein Account wurde noch nicht freigegeben.");
+  return user;
+}
+
+/** Server Action: nur mit Recht; wirft verständliche Fehler. */
+export async function actionCan(action: Action): Promise<SessionUser> {
+  const user = await actionUser();
+  if (!can(user, action)) throw new ActionError("Dafür fehlt dir die Berechtigung.");
+  return user;
+}
+
+/** Seite: ohne Recht 404 (verrät nicht, dass es die Seite gibt); nicht Freigegebene zur Warteseite. */
+export async function requireCan(action: Action): Promise<SessionUser> {
+  const user = await requireApproved();
+  if (!can(user, action)) notFound();
   return user;
 }
